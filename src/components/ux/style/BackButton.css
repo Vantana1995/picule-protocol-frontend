@@ -1,0 +1,49 @@
+/* Основной стиль для BackButton - outline стиль */
+.back-button {
+  background: none;
+  border: 2px solid #007bff;
+  color: #007bff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-bottom: 30px;
+  transition: all 0.2s;
+}
+
+.back-button:hover {
+  background: #007bff;
+  color: white;
+}
+
+/* Вариант filled стиля для особых случаев */
+.back-button.filled {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-bottom: 30px;
+  transition: all 0.2s;
+}
+
+.back-button.filled:hover {
+  background: #0056b3;
+}
+
+/* Компактный вариант для списков */
+.back-button.compact {
+  font-size: 14px;
+  padding: 8px 16px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+}
+
+.back-button.compact.filled {
+  font-size: 14px;
+  padding: 8px 16px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+}

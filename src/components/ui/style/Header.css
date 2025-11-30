@@ -1,0 +1,69 @@
+.header {
+  position: fixed;
+  top: 20px;
+  right: 80px;
+  z-index: 1000;
+}
+
+.burger-menu {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.burger-menu:hover {
+  transform: scale(1.05);
+}
+
+.burger-line {
+  width: 24px;
+  height: 3px;
+  background-color: var(--text-primary, rgb(226, 149, 149));
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.dark .burger-line {
+  background-color: #ffffff;
+}
+
+.light .burger-line {
+  background-color: #000000;
+}
+
+.burger-menu.open .burger-line:nth-child(1) {
+  transform: rotate(45deg) translate(7px, 7px);
+}
+
+.burger-menu.open .burger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.burger-menu.open .burger-line:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+@media (max-width: 768px) {
+  .header {
+    top: 15px;
+    right: 70px;
+  }
+
+  .burger-menu {
+    width: 35px;
+    height: 35px;
+  }
+
+  .burger-line {
+    width: 20px;
+    height: 2.5px;
+  }
+}

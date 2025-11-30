@@ -1,0 +1,794 @@
+/* Liquidity Modal Overlay */
+.liquidity-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+}
+
+.liquidity-modal-content {
+  border-radius: 20px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Modal Header */
+.liquidity-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.liquidity-modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+/* Tab Navigation */
+.tab-navigation {
+  display: flex;
+  margin: 0 1.5rem;
+  border-radius: 12px;
+  padding: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-button.active {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Liquidity Form */
+.liquidity-form {
+  padding: 0 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Mode Selection */
+.mode-selection {
+  margin-bottom: 1rem;
+}
+
+.mode-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mode-button {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mode-button.active {
+  background: var(--primary-color, #3b82f6);
+  border-color: var(--primary-color, #3b82f6);
+  color: white;
+}
+
+.mode-button:hover:not(.active) {
+  border-color: var(--primary-color, #3b82f6);
+  color: var(--primary-color, #3b82f6);
+}
+
+/* Token Type Toggle */
+.token-type-toggle {
+  margin-bottom: 1rem;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.toggle-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary-color, #3b82f6);
+}
+
+/* Token Input Group */
+.token-input-group {
+  border: 1px solid;
+  border-radius: 16px;
+  padding: 1rem;
+  transition: all 0.2s;
+}
+
+.token-input-group:focus-within {
+  border-color: var(--primary-color, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.token-input-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.input-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.balance-info {
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.max-button {
+  background: var(--primary-color, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.max-button:hover {
+  background: var(--primary-hover, #2563eb);
+}
+
+.token-input-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.amount-input {
+  flex: 1;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 600;
+  outline: none;
+  padding: 0;
+}
+
+.amount-input::-webkit-outer-spin-button,
+.amount-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.amount-input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.token-selector {
+  display: flex;
+  align-items: center;
+  border: 1px solid;
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+  min-width: 100px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.token-selector:hover {
+  border-color: var(--primary-color, #3b82f6);
+}
+
+.token-symbol {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Value Information */
+.value-info {
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.info-row span:first-child {
+  font-weight: 500;
+}
+
+.info-row span:last-child {
+  font-weight: 600;
+}
+
+/* Slippage Controls */
+.slippage-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.slippage-controls button {
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.slippage-controls button:hover {
+  border-color: var(--primary-color, #3b82f6);
+  color: var(--primary-color, #3b82f6);
+}
+
+.slippage-controls button.active {
+  background: var(--primary-color, #3b82f6);
+  border-color: var(--primary-color, #3b82f6);
+  color: white;
+}
+
+/* Requirement Info */
+.requirement-info {
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.requirement-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.requirement-item.success {
+  color: var(--success-color, #059669);
+}
+
+.requirement-item.error {
+  color: var(--error-color, #dc2626);
+}
+
+/* Transaction Steps */
+.transaction-steps {
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.transaction-steps h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid;
+}
+
+.step-item:last-child {
+  border-bottom: none;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.step-item.completed .step-number {
+  background: var(--success-color, #059669);
+  color: white;
+}
+
+.step-item.active .step-number {
+  background: var(--primary-color, #3b82f6);
+  color: white;
+}
+
+.step-text {
+  flex: 1;
+  font-size: 0.875rem;
+}
+
+.step-status {
+  font-size: 0.875rem;
+}
+
+.step-item.completed .step-status {
+  color: var(--success-color, #059669);
+}
+
+.step-item.active .step-status {
+  color: var(--primary-color, #3b82f6);
+}
+
+/* Error Message */
+.error-message {
+  background: var(--error-background, #fef2f2);
+  border: 1px solid var(--error-border, #fecaca);
+  border-radius: 8px;
+  padding: 0.75rem;
+  color: var(--error-text, #dc2626);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Action Buttons */
+.action-buttons {
+  margin-top: 1rem;
+}
+
+.primary-button {
+  width: 100%;
+  background: var(--primary-color, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--primary-hover, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.primary-button:disabled {
+  background: var(--disabled-background, #94a3b8);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading Animation */
+.primary-button:disabled::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -60px;
+  border: 2px solid transparent;
+  border-top: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Steps Preview */
+.steps-preview {
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.steps-preview h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.step-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid;
+}
+
+.step-preview:last-child {
+  border-bottom: none;
+}
+
+.step-preview .step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary-color, #3b82f6);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.step-info {
+  flex: 1;
+}
+
+.step-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.step-description {
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+/* Light Theme */
+.light .liquidity-modal-content {
+  background: #ffffff;
+}
+
+.light .liquidity-modal-header {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.light .liquidity-modal-header h2 {
+  color: #1e293b;
+}
+
+.light .close-button {
+  color: #64748b;
+}
+
+.light .close-button:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.light .tab-navigation {
+  background: #f8fafc;
+}
+
+.light .tab-button {
+  color: #64748b;
+}
+
+.light .tab-button.active {
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.light .mode-button {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #64748b;
+}
+
+.light .toggle-label {
+  color: #64748b;
+}
+
+.light .token-input-group {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.light .input-label {
+  color: #64748b;
+}
+
+.light .balance-info {
+  color: #64748b;
+}
+
+.light .amount-input {
+  color: #1e293b;
+}
+
+.light .amount-input::placeholder {
+  color: #94a3b8;
+}
+
+.light .token-selector {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.light .token-symbol {
+  color: #1e293b;
+}
+
+.light .value-info,
+.light .requirement-info,
+.light .transaction-steps,
+.light .steps-preview {
+  background: #f8fafc;
+}
+
+.light .slippage-controls button {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #64748b;
+}
+
+.light .step-item {
+  border-bottom-color: #e2e8f0;
+}
+
+.light .step-preview {
+  border-bottom-color: #e2e8f0;
+}
+
+.light .step-item.pending .step-number {
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+.light .step-text {
+  color: #1e293b;
+}
+
+.light .step-title {
+  color: #1e293b;
+}
+
+.light .step-description {
+  color: #64748b;
+}
+
+.light .info-row span:first-child {
+  color: #64748b;
+}
+
+.light .info-row span:last-child {
+  color: #1e293b;
+}
+
+/* Dark Theme */
+.dark .liquidity-modal-content {
+  background: #1e293b;
+}
+
+.dark .liquidity-modal-header {
+  border-bottom: 1px solid #334155;
+}
+
+.dark .liquidity-modal-header h2 {
+  color: #f1f5f9;
+}
+
+.dark .close-button {
+  color: #94a3b8;
+}
+
+.dark .close-button:hover {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+.dark .tab-navigation {
+  background: #334155;
+}
+
+.dark .tab-button {
+  color: #94a3b8;
+}
+
+.dark .tab-button.active {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+.dark .mode-button {
+  background: #334155;
+  border-color: #475569;
+  color: #94a3b8;
+}
+
+.dark .toggle-label {
+  color: #94a3b8;
+}
+
+.dark .token-input-group {
+  background: #334155;
+  border-color: #475569;
+}
+
+.dark .input-label {
+  color: #94a3b8;
+}
+
+.dark .balance-info {
+  color: #94a3b8;
+}
+
+.dark .amount-input {
+  color: #f1f5f9;
+}
+
+.dark .amount-input::placeholder {
+  color: #64748b;
+}
+
+.dark .token-selector {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+.dark .token-symbol {
+  color: #f1f5f9;
+}
+
+.dark .value-info,
+.dark .requirement-info,
+.dark .transaction-steps,
+.dark .steps-preview {
+  background: #334155;
+}
+
+.dark .slippage-controls button {
+  background: #1e293b;
+  border-color: #475569;
+  color: #94a3b8;
+}
+
+.dark .step-item {
+  border-bottom-color: #475569;
+}
+
+.dark .step-preview {
+  border-bottom-color: #475569;
+}
+
+.dark .step-item.pending .step-number {
+  background: #475569;
+  color: #94a3b8;
+}
+
+.dark .step-text {
+  color: #f1f5f9;
+}
+
+.dark .step-title {
+  color: #f1f5f9;
+}
+
+.dark .step-description {
+  color: #94a3b8;
+}
+
+.dark .info-row span:first-child {
+  color: #94a3b8;
+}
+
+.dark .info-row span:last-child {
+  color: #f1f5f9;
+}
+
+/* Responsive Design */
+@media (max-width: 580px) {
+  .liquidity-modal-overlay {
+    padding: 0.5rem;
+  }
+
+  .liquidity-modal-content {
+    max-width: none;
+    border-radius: 16px;
+    max-height: 95vh;
+  }
+
+  .liquidity-modal-header {
+    padding: 1rem;
+  }
+
+  .liquidity-form {
+    padding: 0 1rem 1rem;
+  }
+
+  .token-input-group {
+    padding: 0.75rem;
+  }
+
+  .amount-input {
+    font-size: 1.25rem;
+  }
+
+  .mode-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .mode-button {
+    flex: 0 1 calc(50% - 0.25rem);
+    min-width: 140px;
+  }
+
+  .tab-navigation {
+    margin: 0 1rem;
+  }
+
+  .slippage-controls {
+    flex-wrap: wrap;
+  }
+
+  .primary-button {
+    padding: 0.875rem;
+  }
+}

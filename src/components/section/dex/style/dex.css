@@ -1,0 +1,209 @@
+/* Main DEX Section */
+.dex-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--background-primary, #ffffff);
+  border-radius: 16px;
+  border: 1px solid var(--border-color, #e2e8f0);
+}
+
+/* Header */
+.dex-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
+.dex-header h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: white;
+}
+
+.dex-header p {
+  margin: 0;
+  font-size: 1.125rem;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+/* Loading and Error States */
+.loading-content,
+.error-content {
+  text-align: center;
+  padding: 4rem 2rem;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color, #e2e8f0);
+  border-top: 3px solid var(--primary-color, #3b82f6);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-content p,
+.error-content p {
+  margin: 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 1rem;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 100%;
+  padding: 2rem;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
+
+.modal-content h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary, #1e293b);
+}
+
+.modal-content p {
+  margin: 0 0 1.5rem 0;
+  color: var(--text-secondary, #64748b);
+}
+
+.modal-content button {
+  padding: 0.75rem 1.5rem;
+  background: var(--primary-color, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dex-section {
+    padding: 1rem;
+  }
+
+  .dex-header h1 {
+    font-size: 1.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dex-section {
+    padding: 0.75rem;
+  }
+
+  .dex-header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Dark mode support */
+
+.light .dex-section {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.light .dex-header h1 {
+  color: #1e293b;
+}
+
+.light .dex-header p {
+  color: #64748b;
+}
+
+.light .loading-content p,
+.light .error-content p {
+  color: #64748b;
+}
+
+.light .modal-content {
+  background: #ffffff;
+}
+
+.light .modal-content h2 {
+  color: #1e293b;
+}
+
+.light .modal-content p {
+  color: #64748b;
+}
+
+/* Dark Theme */
+.dark .dex-section {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+.dark .dex-header h1 {
+  color: #f8fafc;
+}
+
+.dark .dex-header p {
+  color: #94a3b8;
+}
+
+.dark .loading-content p,
+.dark .error-content p {
+  color: #94a3b8;
+}
+
+.dark .modal-content {
+  background: #1e293b;
+}
+
+.dark .modal-content h2 {
+  color: #f8fafc;
+}
+
+.dark .modal-content p {
+  color: #94a3b8;
+}
+
+.dark .modal-content button {
+  background: #3b82f6;
+}
+
+.dark .loading-spinner {
+  border-color: #334155;
+  border-top-color: #3b82f6;
+}

@@ -1,0 +1,84 @@
+.light .project-header-info {
+  color: #212529;
+}
+
+.light .project-header-info h1 {
+  color: #212529;
+}
+
+.light .project-description {
+  color: #495057;
+}
+
+.dark .project-header-info {
+  color: #ffffff;
+}
+
+.dark .project-header-info h1 {
+  color: #ffffff;
+}
+
+.dark .project-description {
+  color: #cccccc;
+}
+
+.project-header-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  transition: color 0.3s ease;
+}
+
+.project-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.project-logo:hover {
+  transform: scale(1.05);
+}
+
+.project-text {
+  flex: 1;
+}
+
+.project-text h1 {
+  margin: 0 0 10px 0;
+  font-size: 2rem;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.project-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  max-width: 600px;
+  transition: color 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .project-header-info {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .project-logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .project-text h1 {
+    font-size: 1.5rem;
+  }
+
+  .project-description {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,151 @@
+.light .view-mode-selector {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.light .view-btn {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.light .view-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.light .view-btn.active {
+  background: rgba(0, 0, 0, 0.15);
+  color: #059669;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.15);
+}
+
+.dark .view-mode-selector {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .view-btn {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.dark .view-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.dark .view-btn.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #8cfaa7;
+  box-shadow: 0 2px 8px rgba(140, 250, 167, 0.15);
+}
+
+.view-mode-selector {
+  position: absolute;
+  top: 20px;
+  right: 50%;
+  transform: translateX(50%);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 10px;
+  width: fit-content;
+  margin: 0;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.view-btn {
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-width: 40px;
+  height: 40px;
+}
+
+.view-btn svg {
+  transition: all 0.2s ease;
+}
+
+/* Desktop and large tablets */
+@media (min-width: 1025px) {
+  .view-mode-selector {
+    top: 20px;
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+/* Medium tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .view-mode-selector {
+    top: 18px;
+    right: 50%;
+    transform: translateX(50%);
+    gap: 1px;
+    padding: 3px;
+  }
+
+  .view-btn {
+    padding: 8px 10px;
+    min-width: 36px;
+    height: 36px;
+  }
+
+  .view-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Mobile landscape and small tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+  .view-mode-selector {
+    top: 10px;
+    right: 15px;
+    transform: none;
+    gap: 1px;
+    padding: 3px;
+  }
+
+  .view-btn {
+    padding: 8px 10px;
+    min-width: 34px;
+    height: 34px;
+  }
+
+  .view-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Mobile portrait */
+@media (max-width: 480px) {
+  .view-mode-selector {
+    top: 8px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    gap: 1px;
+    padding: 2px;
+  }
+
+  .view-btn {
+    padding: 6px 8px;
+    min-width: 30px;
+    height: 30px;
+  }
+
+  .view-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+}

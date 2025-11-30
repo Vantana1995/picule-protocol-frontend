@@ -1,0 +1,158 @@
+/* ===== Base Trading History Styles ===== */
+.trading-history-container {
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.trading-summary {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summary-section {
+  margin-bottom: 8px;
+}
+
+.summary-section h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+}
+
+.summary-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 60px;
+}
+
+.stat-value {
+  font-size: 22px !important;
+  font-weight: bold;
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+/* ===== Section & Cards ===== */
+.trading-section {
+  margin-bottom: 32px;
+}
+
+.section-header {
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid;
+}
+
+.section-header h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.section-content {
+  border: 1px solid;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.project-card,
+.dex-item,
+.nft-item,
+.trading-item {
+  border-radius: 12px;
+  border: 1px solid;
+  padding: 20px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+/* ===== Light Theme ===== */
+.light .trading-history-container {
+  color: #1e293b;
+}
+
+.light .summary-section h4,
+.light .section-header h3 {
+  color: #1e293b;
+  border-color: #e2e8f0;
+}
+
+.light .stat-value {
+  color: #1e293b;
+}
+
+.light .stat-label {
+  color: #64748b;
+}
+
+.light .section-content,
+.light .project-card,
+.light .dex-item,
+.light .nft-item,
+.light .trading-item {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.light .project-card:hover,
+.light .trading-item:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+/* ===== Dark Theme ===== */
+.dark .trading-history-container {
+  color: #f8fafc;
+}
+
+.dark .summary-section h4,
+.dark .section-header h3 {
+  color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .stat-value {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.dark .stat-label {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.dark .section-content,
+.dark .project-card,
+.dark .dex-item,
+.dark .nft-item,
+.dark .trading-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .project-card:hover,
+.dark .trading-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}

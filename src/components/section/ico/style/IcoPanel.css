@@ -1,0 +1,31 @@
+.light .ico-panel {
+  color: #333333;
+}
+
+
+.dark .ico-panel {
+  color: #ffffff;
+}
+
+
+.ico-panel {
+  font-family: sans-serif;
+  padding: 20px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  transition: color 0.3s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .ico-panel {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ico-panel {
+    padding: 10px;
+  }
+}

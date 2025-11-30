@@ -1,0 +1,799 @@
+/* ========= THEME VARIABLES ========= */
+:root {
+  /* Light Theme */
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border-color: #e2e8f0;
+  --card-bg: #ffffff;
+  --card-bg-alt: #f1f5f9;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --positive: #10b981;
+  --negative: #ef4444;
+  --overlay-bg: rgba(0, 0, 0, 0.5);
+}
+
+.dark {
+  /* Dark Theme */
+  --bg-gradient: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  --text-primary: #ffffff;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --card-bg: rgba(0, 0, 0, 0.3);
+  --card-bg-alt: rgba(0, 0, 0, 0.2);
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --positive: #10b981;
+  --negative: #ef4444;
+  --overlay-bg: rgba(0, 0, 0, 0.75);
+}
+
+/* ========= PORTFOLIO ANALYTICS ========= */
+
+.portfolio-analytics {
+  width: 100%;
+  padding: 16px;
+  background: var(--bg-gradient);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.no-wallet,
+.loading,
+.error,
+.no-balances {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  min-height: 200px;
+}
+
+.no-wallet p,
+.no-balances p {
+  color: var(--text-muted);
+  font-size: 16px;
+  margin: 0;
+}
+
+.loading p {
+  color: var(--accent);
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--text-muted);
+  border-top: 3px solid var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.error p {
+  color: var(--negative);
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.retry-button,
+.refresh-button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.retry-button:hover,
+.refresh-button:hover {
+  background: var(--accent-hover);
+}
+
+/* ============ КОМПАКТНЫЙ ВИД ============ */
+
+.portfolio-analytics.compact {
+  padding: 12px;
+}
+
+.portfolio-header {
+  margin-bottom: 16px;
+}
+
+.portfolio-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.total-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.currency-toggle {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.currency-toggle:hover {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.tokens-list.compact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.more-tokens {
+  text-align: center;
+  padding: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ============ РАЗВЕРНУТЫЙ ВИД ============ */
+
+.portfolio-analytics.expanded {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header-top h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.header-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.header-controls .currency-toggle {
+  padding: 8px 16px;
+  font-size: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+.header-controls .refresh-button {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.header-controls .refresh-button:disabled {
+  background: var(--card-bg-alt);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.portfolio-summary {
+  background: var(--card-bg-alt);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color);
+}
+
+.total-value-large {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.total-value-large .label {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.total-value-large .value {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.portfolio-stats {
+  display: flex;
+  gap: 32px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ============ СЕТКА ТОКЕНОВ ============ */
+
+.tokens-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 20px;
+}
+
+/* ============ СТРОКА ТОКЕНА (КОМПАКТНЫЙ ВИД) ============ */
+
+.token-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--card-bg-alt);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.token-row:hover {
+  background: var(--card-bg);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.token-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.token-symbol-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.token-symbol {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.token-name {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.token-balance {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.token-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-right: 16px;
+}
+
+.current-price {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.portfolio-value {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.price-change {
+  min-width: 80px;
+  text-align: right;
+}
+
+.change-percent {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.change-percent.positive {
+  color: var(--positive);
+}
+
+.change-percent.negative {
+  color: var(--negative);
+}
+
+/* ============ КАРТОЧКА ТОКЕНА (РАЗВЕРНУТЫЙ ВИД) ============ */
+
+.token-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.token-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.token-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.token-main-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.token-card .token-symbol {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+}
+
+.token-card .token-name {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.token-price-info {
+  text-align: right;
+}
+
+.token-price-info .current-price {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.price-change {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.price-change.positive {
+  color: var(--positive);
+}
+
+.price-change.negative {
+  color: var(--negative);
+}
+
+.change-icon {
+  font-size: 16px;
+}
+
+/* ============ КОНТЕЙНЕР ГРАФИКА ============ */
+
+.token-chart-container {
+  margin: 16px 0;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.token-chart {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.token-chart.no-data {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg-alt);
+  border-radius: 8px;
+}
+
+.no-data-text {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ============ ИНФОРМАЦИЯ О БАЛАНСЕ ============ */
+
+.token-balance-info {
+  margin: 16px 0;
+  padding: 16px;
+  background: var(--card-bg-alt);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.balance-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.balance-row:last-child {
+  margin-bottom: 0;
+}
+
+.balance-row .label {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.balance-row .value {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.balance-row .value.portfolio-value {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+/* ============ ДЕТАЛЬНАЯ ИНФОРМАЦИЯ ============ */
+
+.token-details {
+  margin: 16px 0;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  background: var(--card-bg-alt);
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.detail-label {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.detail-value {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ============ ИНДИКАТОР КЛИКА ============ */
+
+.click-indicator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding: 8px 12px;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 6px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.click-indicator span {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.arrow {
+  font-weight: bold;
+}
+
+/* ============ МОДАЛЬНОЕ ОКНО ============ */
+
+.token-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--overlay-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.token-modal {
+  background: var(--bg-gradient);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header .token-info h2 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-header .token-name {
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.current-price-large {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.price-change-large {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.price-change-large.positive {
+  color: var(--positive);
+}
+
+.price-change-large.negative {
+  color: var(--negative);
+}
+
+.close-button {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: var(--text-muted);
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.close-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+}
+
+/* ============ ПЕРЕКЛЮЧАТЕЛЬ ТАЙМФРЕЙМА ============ */
+
+.timeframe-selector {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.timeframe-selector button {
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.timeframe-selector button:hover {
+  background: var(--card-bg);
+  color: var(--text-primary);
+}
+
+.timeframe-selector button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ============ КОНТЕЙНЕР ГРАФИКА В МОДАЛЬНОМ ОКНЕ ============ */
+
+.chart-container {
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.detailed-chart {
+  border-radius: 8px;
+}
+
+.no-chart-data {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  color: var(--text-muted);
+}
+
+/* ============ ДЕТАЛИ В МОДАЛЬНОМ ОКНЕ ============ */
+
+.token-modal-details {
+  padding: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.details-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.detail-group h4 {
+  margin: 0 0 16px 0;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.detail-group .detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.detail-group .detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-group .detail-item span:first-child {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.detail-group .detail-item span:last-child {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ============ АДАПТИВНОСТЬ ============ */
+
+@media (max-width: 768px) {
+  .portfolio-analytics.expanded {
+    padding: 16px;
+  }
+
+  .tokens-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .token-modal {
+    margin: 10px;
+    max-height: 95vh;
+  }
+
+  .details-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .portfolio-stats {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .token-row {
+    padding: 12px;
+  }
+
+  .token-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .token-card-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .token-price-info {
+    text-align: left;
+  }
+
+  .timeframe-selector {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .timeframe-selector button {
+    flex: 1;
+    min-width: 80px;
+  }
+}

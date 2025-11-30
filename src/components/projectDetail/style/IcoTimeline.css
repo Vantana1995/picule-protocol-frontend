@@ -1,0 +1,141 @@
+.light .ico-timeline-section {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+}
+
+.light .ico-timeline-section h3 {
+  color: #212529;
+  border-bottom-color: #007bff;
+}
+
+.light .timeline-item {
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-left: 4px solid #007bff;
+}
+
+.light .timeline-label {
+  color: #495057;
+}
+
+.light .timeline-value {
+  color: #212529;
+}
+
+.light .details-section .timeline-label {
+  color: #495057;
+}
+
+.light .details-section .timeline-value {
+  color: #212529;
+}
+
+.light .details-section .timeline-item {
+  border-bottom-color: #e9ecef;
+}
+
+.dark .ico-timeline-section {
+  background: #2d2d2d;
+  border: 1px solid #404040;
+}
+
+.dark .ico-timeline-section h3 {
+  color: #ffffff;
+  border-bottom-color: #0d6efd;
+}
+
+.dark .timeline-item {
+  background: #3d3d3d;
+  border: 1px solid #555555;
+  border-left: 4px solid #0d6efd;
+}
+
+.dark .timeline-label {
+  color: #b0b0b0;
+}
+
+.dark .timeline-value {
+  color: #ffffff;
+}
+
+.dark .details-section .timeline-label {
+  color: #b0b0b0;
+}
+
+.dark .details-section .timeline-value {
+  color: #ffffff;
+}
+
+.dark .details-section .timeline-item {
+  border-bottom-color: #555555;
+}
+
+.ico-timeline-section {
+  margin-bottom: 20px;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.ico-timeline-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  border-bottom: 2px solid;
+  padding-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.ico-timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.timeline-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.timeline-item:hover {
+  transform: translateX(2px);
+}
+
+.timeline-label {
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.timeline-value {
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.details-section .ico-timeline-section h3 {
+  border-bottom: none;
+  margin-bottom: 15px;
+  padding-bottom: 0;
+}
+
+.details-section .timeline-item {
+  border-left: none;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid;
+  border-radius: 0;
+}
+
+@media (max-width: 768px) {
+  .ico-timeline-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ico-timeline-section {
+    padding: 20px;
+  }
+}

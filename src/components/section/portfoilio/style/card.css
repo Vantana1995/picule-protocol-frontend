@@ -1,0 +1,240 @@
+/* Base Card Styles */
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  animation: cardFadeIn 0.6s ease-out;
+}
+
+.card--clickable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.card--clickable:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+.card--clickable:active {
+  transform: translateY(-2px) scale(1.01);
+}
+
+.card:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.card__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.card__header {
+  position: relative;
+  padding: 16px 24px;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.card__content {
+  position: relative;
+  padding: 24px;
+}
+
+.card__glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card:hover .card__glow {
+  opacity: 1;
+}
+
+/* Light Theme */
+.light .card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.light .card:hover {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+}
+
+.light .card--clickable:hover {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.light .card--default {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.light .card--highlight {
+  background: #ffffff;
+  border: 1px solid #3b82f6;
+  box-shadow: 0 12px 40px rgba(59, 130, 246, 0.1);
+}
+
+.light .card--compact {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.light .card__overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.02) 0%,
+    transparent 100%
+  );
+}
+
+.light .card__header {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.light .card__title {
+  color: #1e293b;
+}
+
+.light .card__glow {
+  background: linear-gradient(
+    45deg,
+    rgba(59, 130, 246, 0.03) 0%,
+    rgba(147, 51, 234, 0.03) 50%,
+    rgba(236, 72, 153, 0.03) 100%
+  );
+}
+
+.light .card--highlight:hover {
+  border-color: #2563eb;
+  box-shadow: 0 16px 48px rgba(59, 130, 246, 0.15);
+}
+
+.light .card--compact:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+/* Dark Theme */
+.dark .card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.dark .card:hover {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+.dark .card--clickable:hover {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.dark .card--default {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.dark .card--highlight {
+  background: #1e293b;
+  border: 1px solid #3b82f6;
+  box-shadow: 0 12px 40px rgba(59, 130, 246, 0.2);
+}
+
+.dark .card--compact {
+  background: #0f172a;
+  border-color: #475569;
+}
+
+.dark .card__overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    transparent 100%
+  );
+}
+
+.dark .card__header {
+  border-bottom: 1px solid #334155;
+}
+
+.dark .card__title {
+  color: #f8fafc;
+}
+
+.dark .card__glow {
+  background: linear-gradient(
+    45deg,
+    rgba(59, 130, 246, 0.08) 0%,
+    rgba(147, 51, 234, 0.08) 50%,
+    rgba(236, 72, 153, 0.08) 100%
+  );
+}
+
+.dark .card--highlight:hover {
+  background: #334155;
+  border-color: #2563eb;
+  box-shadow: 0 16px 48px rgba(59, 130, 246, 0.25);
+}
+
+.dark .card--compact:hover {
+  background: #334155;
+  border-color: #64748b;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .card {
+    border-radius: 8px;
+  }
+
+  .card__header {
+    padding: 12px 16px;
+  }
+
+  .card__title {
+    font-size: 16px;
+  }
+
+  .card__content {
+    padding: 16px;
+  }
+
+  .card:hover {
+    transform: translateY(-2px) scale(1.01);
+  }
+
+  .card--clickable:hover {
+    transform: translateY(-3px) scale(1.02);
+  }
+}
+
+/* Animations */
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

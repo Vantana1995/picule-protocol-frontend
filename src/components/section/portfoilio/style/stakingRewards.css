@@ -1,0 +1,522 @@
+/* ===========================
+   THEME VARIABLES
+=========================== */
+:root {
+  --color-bg: #ffffff;
+  --color-bg-secondary: #f3f4f6;
+  --color-surface: rgba(0, 0, 0, 0.05);
+
+  --color-text: #111827;
+  --color-text-secondary: #374151;
+
+  --color-border: rgba(0, 0, 0, 0.1);
+
+  --color-accent: #3b82f6;
+  --color-accent-hover: #2563eb;
+
+  --color-positive: #10b981;
+  --color-negative: #ef4444;
+
+  --color-nft: #8b5cf6;
+  --color-lp: #06b6d4;
+}
+
+.dark {
+  --color-bg: #111827;
+  --color-bg-secondary: rgba(55, 119, 89, 0.15);
+  --color-surface: rgba(255, 255, 255, 0.05);
+
+  --color-text: #ffffff;
+  --color-text-secondary: #d1d5db;
+
+  --color-border: rgba(255, 255, 255, 0.1);
+
+  --color-accent: #3b82f6;
+  --color-accent-hover: #2563eb;
+
+  --color-positive: #10b981;
+  --color-negative: #ef4444;
+
+  --color-nft: #8b5cf6;
+  --color-lp: #06b6d4;
+}
+
+/* ===========================
+   BASE STYLES
+=========================== */
+.staking-rewards {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  transition: background 0.3s, color 0.3s, border 0.3s;
+}
+
+.staking-rewards:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ===========================
+   LOADING / ERROR / NO WALLET
+=========================== */
+.staking-rewards .loading,
+.staking-rewards .error,
+.staking-rewards .no-wallet {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-surface);
+  border-top: 3px solid var(--color-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-top: 1rem;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.retry-button {
+  padding: 0.75rem 1.5rem;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s, transform 0.2s;
+  margin-top: 1rem;
+}
+
+.retry-button:hover {
+  background: var(--color-accent-hover);
+}
+
+/* ===========================
+   STATS
+=========================== */
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+/* ===========================
+   COMPACT VIEW
+=========================== */
+.staking-rewards.compact {
+  padding: 1.5rem;
+}
+
+.staking-header {
+  margin-bottom: 1.5rem;
+}
+
+.staking-summary {
+  display: flex;
+  justify-content: center;
+}
+
+.summary-stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.compact-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.compact-section {
+  background: var(--color-bg-secondary);
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+}
+
+.compact-section h4 {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ===========================
+   NFT PREVIEW
+=========================== */
+.nft-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.nft-item-compact {
+  aspect-ratio: 1;
+}
+
+.nft-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-surface);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+
+.nft-placeholder:hover {
+  transform: scale(1.05);
+}
+
+.nft-placeholder.staking {
+  background: linear-gradient(135deg, var(--color-positive) 0%, #059669 100%);
+  color: #fff;
+}
+
+.staking-indicator {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 0.75rem;
+}
+
+.nft-more {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface);
+  border-radius: 8px;
+  padding: 1rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* ===========================
+   LP PREVIEW
+=========================== */
+.lp-stats-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lp-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  background: var(--color-surface);
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+}
+
+.lp-stat .value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.lp-stat .value.positive {
+  color: var(--color-positive);
+}
+
+.lp-stat .value.negative {
+  color: var(--color-negative);
+}
+
+.lp-stat .label {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.no-data-compact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+/* ===========================
+   EXPANDED VIEW
+=========================== */
+.staking-rewards.expanded {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.staking-rewards.expanded .staking-header {
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border);
+  padding: 2rem;
+  margin-bottom: 0;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.header-top h2 {
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.header-controls {
+  display: flex;
+  gap: 1rem;
+}
+
+.refresh-button {
+  padding: 0.75rem 1.5rem;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.refresh-button:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+.refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===========================
+   SUMMARY GRID
+=========================== */
+.staking-summary-expanded {
+  margin-top: 1rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.summary-card {
+  background: var(--color-bg-secondary);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.summary-card.nft-stats {
+  border-left: 4px solid var(--color-nft);
+}
+
+.summary-card.lp-stats {
+  border-left: 4px solid var(--color-lp);
+}
+
+.summary-label {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  text-align: center;
+  font-weight: 500;
+}
+
+.summary-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.summary-value.positive {
+  color: var(--color-positive);
+}
+
+.summary-value.negative {
+  color: var(--color-negative);
+}
+
+/* ===========================
+   SIMPLE CONTENT LAYOUT
+=========================== */
+.staking-content-simple {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex: 1;
+  padding: 2rem;
+}
+
+.section-simple {
+  width: 100%;
+}
+
+.section-title {
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  border-radius: 8px 8px 0 0;
+}
+
+.section-title h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+@media (max-width: 768px) {
+  .staking-rewards.compact {
+    padding: 1rem;
+  }
+
+  .summary-stats {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .compact-sections {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .staking-rewards.expanded .staking-header {
+    padding: 1.5rem;
+  }
+
+  .header-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .header-top h2 {
+    text-align: center;
+    font-size: 1.5rem;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .staking-content-simple {
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+
+  .section-title {
+    padding: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+  }
+
+  .summary-stats {
+    gap: 0.75rem;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-card {
+    padding: 1rem;
+  }
+
+  .nft-grid-compact {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  .nft-more {
+    grid-column: span 4;
+  }
+
+  .staking-rewards.compact {
+    padding: 0.75rem;
+  }
+
+  .staking-content-simple {
+    padding: 0.75rem;
+    gap: 1rem;
+  }
+
+  .section-title h3 {
+    font-size: 1rem;
+  }
+}

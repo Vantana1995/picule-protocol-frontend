@@ -1,0 +1,579 @@
+/* Trade Modal Overlay */
+.trade-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+}
+
+.trade-modal-content {
+  border-radius: 20px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Modal Header */
+.trade-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.trade-modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+/* Trade Form */
+.trade-form {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Token Input Group */
+.token-input-group {
+  border-radius: 16px;
+  padding: 1rem;
+  transition: all 0.2s;
+}
+
+.token-input-group:focus-within {
+  border-color: var(--primary-color, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.token-input-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.input-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.balance-info {
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.max-button {
+  background: var(--primary-color, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.max-button:hover {
+  background: var(--primary-hover, #2563eb);
+}
+
+.token-input-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.amount-input {
+  flex: 1;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 600;
+  outline: none;
+  padding: 0;
+}
+
+.amount-input::-webkit-outer-spin-button,
+.amount-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.amount-input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Token Selector */
+.token-selector {
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+  min-width: 100px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.token-selector:hover {
+  border-color: var(--primary-color, #3b82f6);
+}
+
+.token-symbol {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Switch Container */
+.switch-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin: -0.5rem 0;
+  z-index: 1;
+}
+
+.switch-button {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.25rem;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.switch-button:hover {
+  border-color: var(--primary-color, #3b82f6);
+  color: var(--primary-color, #3b82f6);
+  transform: rotate(180deg);
+}
+
+/* Trade Info */
+.trade-info {
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.info-row span:first-child {
+  font-weight: 500;
+}
+
+.info-row span:last-child {
+  font-weight: 600;
+}
+
+.high-impact {
+  color: var(--danger-color, #ef4444) !important;
+}
+
+/* Slippage Controls */
+.slippage-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.slippage-controls button {
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.slippage-controls button:hover {
+  border-color: var(--primary-color, #3b82f6);
+  color: var(--primary-color, #3b82f6);
+}
+
+.slippage-controls button.active {
+  background: var(--primary-color, #3b82f6);
+  border-color: var(--primary-color, #3b82f6);
+  color: white;
+}
+
+.custom-slippage {
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  width: 60px;
+  text-align: center;
+  outline: none;
+}
+
+.custom-slippage:focus {
+  border-color: var(--primary-color, #3b82f6);
+}
+
+/* Warning Message */
+.warning-message {
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Error Message */
+.error-message {
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.approve-button,
+.swap-button {
+  width: 100%;
+  background: var(--primary-color, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.approve-button:hover,
+.swap-button:hover {
+  background: var(--primary-hover, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.approve-button:disabled,
+.swap-button:disabled {
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading Animation */
+.approve-button:disabled::after,
+.swap-button:disabled::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid transparent;
+  border-top: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Light Theme */
+.light .trade-modal-content {
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.light .trade-modal-header {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.light .trade-modal-header h2 {
+  color: #1e293b;
+}
+
+.light .close-button {
+  color: #64748b;
+}
+
+.light .close-button:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.light .token-input-group {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.light .input-label {
+  color: #64748b;
+}
+
+.light .balance-info {
+  color: #64748b;
+}
+
+.light .amount-input {
+  color: #1e293b;
+}
+
+.light .amount-input::placeholder {
+  color: #94a3b8;
+}
+
+.light .token-selector {
+  background: white;
+  border: 1px solid #e2e8f0;
+}
+
+.light .token-symbol {
+  color: #1e293b;
+}
+
+.light .switch-button {
+  background: white;
+  border: 2px solid #e2e8f0;
+  color: #64748b;
+}
+
+.light .trade-info {
+  background: #f8fafc;
+}
+
+.light .info-row span:first-child {
+  color: #64748b;
+}
+
+.light .info-row span:last-child {
+  color: #1e293b;
+}
+
+.light .slippage-controls button {
+  background: white;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+}
+
+.light .custom-slippage {
+  background: white;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+}
+
+.light .warning-message {
+  background: #fefce8;
+  border: 1px solid #fde047;
+  color: #a16207;
+}
+
+.light .error-message {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+.light .approve-button:disabled,
+.light .swap-button:disabled {
+  background: #94a3b8;
+}
+
+/* Dark Theme */
+.dark .trade-modal-content {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.dark .trade-modal-header {
+  border-bottom: 1px solid #334155;
+}
+
+.dark .trade-modal-header h2 {
+  color: #f8fafc;
+}
+
+.dark .close-button {
+  color: #94a3b8;
+}
+
+.dark .close-button:hover {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.dark .token-input-group {
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+.dark .input-label {
+  color: #94a3b8;
+}
+
+.dark .balance-info {
+  color: #94a3b8;
+}
+
+.dark .amount-input {
+  color: #f8fafc;
+}
+
+.dark .amount-input::placeholder {
+  color: #64748b;
+}
+
+.dark .token-selector {
+  background: #0f172a;
+  border: 1px solid #334155;
+}
+
+.dark .token-symbol {
+  color: #f8fafc;
+}
+
+.dark .switch-button {
+  background: #0f172a;
+  border: 2px solid #334155;
+  color: #94a3b8;
+}
+
+.dark .trade-info {
+  background: #1e293b;
+}
+
+.dark .info-row span:first-child {
+  color: #94a3b8;
+}
+
+.dark .info-row span:last-child {
+  color: #f8fafc;
+}
+
+.dark .slippage-controls button {
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #94a3b8;
+}
+
+.dark .custom-slippage {
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #f8fafc;
+}
+
+.dark .warning-message {
+  background: #451a03;
+  border: 1px solid #a16207;
+  color: #fbbf24;
+}
+
+.dark .error-message {
+  background: #450a0a;
+  border: 1px solid #dc2626;
+  color: #f87171;
+}
+
+.dark .approve-button:disabled,
+.dark .swap-button:disabled {
+  background: #475569;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .trade-modal-overlay {
+    padding: 0.5rem;
+  }
+
+  .trade-modal-content {
+    max-width: none;
+    border-radius: 16px;
+  }
+
+  .trade-modal-header {
+    padding: 1rem;
+  }
+
+  .trade-form {
+    padding: 1rem;
+  }
+
+  .token-input-group {
+    padding: 0.75rem;
+  }
+
+  .amount-input {
+    font-size: 1.25rem;
+  }
+
+  .slippage-controls {
+    flex-wrap: wrap;
+  }
+
+  .approve-button,
+  .swap-button {
+    padding: 0.875rem;
+  }
+}

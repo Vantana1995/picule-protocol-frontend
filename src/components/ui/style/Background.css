@@ -1,0 +1,503 @@
+.background-container.light {
+  background: #ffffff;
+}
+
+.light .project-badge span {
+  color: #333333;
+}
+
+.light .main-title {
+  color: #000000;
+}
+
+.light .story-section,
+.light .innovation-section,
+.light .technical-section {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.light .story-section p,
+.light .innovation-section p,
+.light .step-content p {
+  color: #333333;
+}
+
+.light .feature {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.light .feature h3,
+.light .step-content h4 {
+  color: #000000;
+}
+
+.light .step-number {
+  background: #000000;
+  color: #ffffff;
+}
+
+.light .whitepaper-btn {
+  background: #ffffff;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  color: #000000;
+}
+
+.light .whitepaper-btn:hover {
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+.background-container.dark {
+  background: #1a1a1a;
+}
+
+.dark .project-badge span {
+  color: #e0e0e0;
+}
+
+.dark .main-title {
+  color: #ffffff;
+}
+
+.dark .story-section,
+.dark .innovation-section,
+.dark .technical-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .story-section p,
+.dark .innovation-section p,
+.dark .step-content p {
+  color: #cccccc;
+}
+
+.dark .feature {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .feature h3,
+.dark .step-content h4 {
+  color: #ffffff;
+}
+
+.dark .step-number {
+  background: #ffffff;
+  color: #000000;
+}
+
+.dark .whitepaper-btn {
+  background: #2d2d2d;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.dark .whitepaper-btn:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+}
+
+/* Content Overlay */
+.content-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+  max-width: 90%;
+  width: 90%;
+  margin: 0 auto;
+}
+
+.project-badge {
+  margin-bottom: 1.5rem;
+}
+
+.project-badge span {
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.main-title {
+  font-size: 5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+  transition: color 0.3s ease;
+}
+
+.description-content {
+  max-width: 100%;
+  width: 100%;
+  text-align: left;
+}
+
+.story-section,
+.innovation-section,
+.technical-section {
+  margin-bottom: 3rem;
+  padding: 2rem;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.story-section p,
+.innovation-section p {
+  line-height: 1.7;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.key-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.feature {
+  padding: 1.5rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.feature h3 {
+  font-size: 1.7rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.feature p {
+  font-size: 1.3rem;
+  line-height: 1.5;
+  transition: color 0.3s ease;
+}
+
+.process-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 1.7rem;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.step-content h4 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.step-content p {
+  line-height: 1.6;
+  font-size: 1.4rem;
+  transition: color 0.3s ease;
+}
+
+.whitepaper-section {
+  text-align: center;
+  margin-top: 3rem;
+  padding: 2rem;
+}
+
+.whitepaper-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.2rem 2rem;
+  border-radius: 15px;
+  font-size: 1.7rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.whitepaper-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px) scale(1.1);
+  }
+  50% {
+    transform: translateY(0px) translateX(-10px) scale(0.9);
+  }
+  75% {
+    transform: translateY(20px) translateX(5px) scale(1.05);
+  }
+}
+
+/* Responsive Design - Large tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-section {
+    padding: 1.5rem;
+  }
+
+  .main-title {
+    font-size: 3.5rem;
+  }
+
+  .project-badge span {
+    font-size: 1.1rem;
+  }
+
+  .story-section p,
+  .innovation-section p,
+  .step-content p {
+    font-size: 1.3rem;
+  }
+
+  .feature h3 {
+    font-size: 1.5rem;
+  }
+
+  .feature p {
+    font-size: 1.2rem;
+  }
+
+  .step-number {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+
+  .step-content h4 {
+    font-size: 1.6rem;
+  }
+
+  .whitepaper-btn {
+    font-size: 1.5rem;
+    padding: 1rem 1.5rem;
+  }
+}
+
+/* Mobile landscape and small tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+  .hero-section {
+    padding: 1.2rem;
+    margin-top: 1rem;
+  }
+
+  .main-title {
+    font-size: 2.8rem;
+  }
+
+  .project-badge span {
+    font-size: 0.9rem;
+  }
+
+  .story-section,
+  .innovation-section,
+  .technical-section {
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .story-section p,
+  .innovation-section p,
+  .step-content p {
+    font-size: 1.1rem;
+  }
+
+  .feature h3 {
+    font-size: 1.3rem;
+  }
+
+  .feature p {
+    font-size: 1rem;
+  }
+
+  .step-number {
+    width: 45px;
+    height: 45px;
+    font-size: 1.3rem;
+  }
+
+  .step-content h4 {
+    font-size: 1.4rem;
+  }
+
+  .whitepaper-btn {
+    font-size: 1.3rem;
+    padding: 0.9rem 1.3rem;
+  }
+
+  .key-features {
+    grid-template-columns: 1fr;
+  }
+
+  .process-steps {
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile portrait - Major fixes here */
+@media (max-width: 480px) {
+  .hero-section {
+    padding: 0.8rem;
+    margin-top: 2rem; /* Add space for view mode selector */
+  }
+
+  .main-title {
+    font-size: 2.2rem; /* Reduced from 2.5rem */
+    margin-bottom: 0.8rem;
+  }
+
+  .project-badge {
+    margin-bottom: 1rem;
+  }
+
+  .project-badge span {
+    font-size: 0.7rem; /* Reduced from 1rem */
+    letter-spacing: 0.1em;
+  }
+
+  .description-content {
+    max-width: 100%;
+  }
+
+  .story-section,
+  .innovation-section,
+  .technical-section {
+    padding: 1rem; /* Reduced from 1.5rem */
+    margin-bottom: 1.5rem;
+  }
+
+  .story-section p,
+  .innovation-section p,
+  .step-content p {
+    font-size: 0.95rem; /* Reduced from 1.2rem */
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+  }
+
+  .feature {
+    padding: 1rem;
+  }
+
+  .feature h3 {
+    font-size: 1.1rem; /* Reduced from 1.4rem */
+    margin-bottom: 0.4rem;
+  }
+
+  .feature p {
+    font-size: 0.9rem; /* Reduced from 1.1rem */
+  }
+
+  .step-number {
+    width: 35px; /* Reduced from 45px */
+    height: 35px;
+    font-size: 1.1rem; /* Reduced from 1.3rem */
+  }
+
+  .step-content h4 {
+    font-size: 1.2rem; /* Reduced from 1.5rem */
+  }
+
+  .step-content p {
+    font-size: 0.95rem;
+  }
+
+  .whitepaper-section {
+    padding: 1.5rem 0.8rem;
+    margin-top: 2rem;
+  }
+
+  .whitepaper-btn {
+    font-size: 1.1rem; /* Reduced from 1.4rem */
+    padding: 0.7rem 1rem; /* Reduced padding */
+  }
+
+  .key-features {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .process-steps {
+    gap: 1.2rem;
+  }
+
+  .step {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .social-link {
+    width: 40px; /* Reduced from 45px */
+    height: 40px;
+  }
+
+  .social-link svg {
+    width: 18px; /* Reduced from 20px */
+    height: 18px;
+  }
+}

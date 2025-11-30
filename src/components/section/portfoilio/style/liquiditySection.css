@@ -1,0 +1,572 @@
+/* ================== ТЕМЫ ================== */
+:root {
+  /* Светлая тема по умолчанию */
+  --card-background: #ffffff;
+  --accent-background: #f8fafc;
+  --secondary-color: #f8fafc;
+
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+
+  --border-color: #e2e8f0;
+  --border-light: #f1f5f9;
+
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+
+  --success-color: #10b981;
+  --error-color: #ef4444;
+  --warning-color: #f59e0b;
+  --info-color: #3b82f6;
+}
+
+.dark {
+  --card-background: #1e293b;
+  --accent-background: #334155;
+  --secondary-color: #334155;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+
+  --border-color: #334155;
+  --border-light: #475569;
+
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+
+  --success-color: #10b981;
+  --error-color: #ef4444;
+  --warning-color: #f59e0b;
+  --info-color: #3b82f6;
+}
+
+/* ================== LIQUIDITY SECTION ================== */
+.liquidity-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+  background: var(--card-background);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.liquidity-section.collapsed {
+  min-height: 200px;
+}
+
+/* Loading States */
+.liquidity-section.loading,
+.liquidity-section.error {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-content,
+.error-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top: 3px solid var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.retry-button {
+  padding: 0.5rem 1rem;
+  background: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: background-color 0.2s;
+}
+
+.retry-button:hover {
+  background: var(--primary-hover);
+}
+
+/* Empty State */
+.liquidity-section.empty {
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state {
+  text-align: center;
+  max-width: 400px;
+  color: var(--text-secondary);
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.empty-state p {
+  margin: 0.5rem 0;
+  line-height: 1.5;
+}
+
+/* Section Header */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.lp-stats-summary {
+  display: flex;
+  align-items: center;
+}
+
+.stat-group {
+  display: flex;
+  gap: 2rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat-value.positive {
+  color: var(--success-color);
+}
+.stat-value.negative {
+  color: var(--error-color);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Header Controls */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sort-controls {
+  display: flex;
+  align-items: center;
+}
+
+.sort-select {
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--card-background);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.view-controls {
+  display: flex;
+  gap: 0.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.view-button {
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.view-button.active,
+.view-button:hover {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+/* LP Overview */
+.lp-overview {
+  background: var(--accent-background);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.lp-overview h4 {
+  margin: 0 0 1rem 0;
+  color: var(--text-primary);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.overview-card {
+  background: var(--card-background);
+  border-radius: 8px;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+}
+
+.overview-card.total-value {
+  border-left: 4px solid var(--info-color);
+}
+.overview-card.pnl {
+  border-left: 4px solid var(--warning-color);
+}
+.overview-card.performance {
+  border-left: 4px solid var(--success-color);
+}
+
+.card-header h5 {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card-content .amount {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.card-content .amount.positive {
+  color: var(--success-color);
+}
+.card-content .amount.negative {
+  color: var(--error-color);
+}
+
+.card-content .percentage {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.card-content .percentage.positive {
+  color: var(--success-color);
+}
+.card-content .percentage.negative {
+  color: var(--error-color);
+}
+
+.performance-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.performance-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.performance-item .label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.performance-item .value {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.performance-item .value.positive {
+  color: var(--success-color);
+}
+
+/* LP Content */
+.lp-content {
+  position: relative;
+}
+
+.lp-container {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+
+.lp-container.grid {
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+}
+.lp-container.list {
+  grid-template-columns: 1fr;
+}
+
+/* LP Position Cards */
+.lp-position-card {
+  background: var(--card-background);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.lp-position-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.position-header {
+  padding: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.token-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.token-symbols {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pair-address {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-family: monospace;
+}
+
+.position-metrics {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.metric-value.positive {
+  color: var(--success-color);
+}
+.metric-value.negative {
+  color: var(--error-color);
+}
+
+.expand-toggle {
+  background: var(--secondary-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.expand-toggle:hover {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+/* Position Details */
+.position-details {
+  border-top: 1px solid var(--border-color);
+  padding: 1.25rem;
+  background: var(--accent-background);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.detail-section h6 {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-item .label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.detail-item .value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.detail-item .value.positive {
+  color: var(--success-color);
+}
+.detail-item .value.negative {
+  color: var(--error-color);
+}
+
+/* ================== ADAPTIVE ================== */
+@media (max-width: 768px) {
+  .liquidity-section {
+    padding: 0.75rem;
+    gap: 1rem;
+  }
+  .section-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .stat-group {
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  .header-controls {
+    justify-content: center;
+  }
+  .lp-container.grid {
+    grid-template-columns: 1fr;
+  }
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .position-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  .position-metrics {
+    justify-content: space-around;
+    gap: 1rem;
+  }
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+  .lp-overview {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .position-metrics {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .metric {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .stat-group {
+    gap: 1rem;
+  }
+  .stat-value {
+    font-size: 1.25rem;
+  }
+}

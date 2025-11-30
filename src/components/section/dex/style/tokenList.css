@@ -1,0 +1,503 @@
+/* Tokens Container */
+.tokens-container {
+  margin-top: 2rem;
+}
+
+.tokens-header {
+  margin-bottom: 1.5rem;
+}
+
+.tokens-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Tokens List */
+.tokens-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Token Card */
+.token-card {
+  border: 1px solid;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.token-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-color: var(--primary-color, #3b82f6);
+}
+
+.token-card.expanded {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Token Header */
+.token-header {
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.token-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.token-name h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.token-full-name {
+  font-size: 0.875rem;
+}
+
+.token-price {
+  margin-top: 0.5rem;
+}
+
+.price {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--primary-color, #3b82f6);
+}
+
+/* Token Metrics */
+.token-metrics {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Mini Chart */
+.mini-chart {
+  width: 120px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.no-chart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 0.75rem;
+  border-radius: 4px;
+}
+
+/* Expand Button */
+.expand-button {
+  border: 1px solid;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.25rem;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.expand-button:hover {
+  background: var(--primary-color, #3b82f6);
+  color: white;
+}
+
+/* Token Expanded */
+.token-expanded {
+  border-top: 1px solid;
+  padding: 1.5rem;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* Expanded Chart */
+.expanded-chart {
+  margin-bottom: 2rem;
+}
+
+.expanded-chart h4 {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.no-chart-data {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  border-radius: 8px;
+  border: 1px solid;
+}
+
+.no-chart-data p {
+  margin: 0;
+  font-style: italic;
+}
+
+/* Token Actions */
+.token-actions {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  justify-content: center;
+}
+
+.action-button {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  min-width: 120px;
+}
+
+.trade-button {
+  background: var(--primary-color, #3b82f6);
+  color: white;
+}
+
+.trade-button:hover {
+  background: var(--primary-hover, #2563eb);
+  transform: translateY(-1px);
+}
+
+.liquidity-button {
+  background: var(--success-color, #10b981);
+  color: white;
+}
+
+.liquidity-button:hover {
+  background: var(--success-hover, #059669);
+  transform: translateY(-1px);
+}
+
+/* Token Details */
+.token-details {
+  border-radius: 8px;
+  padding: 1.5rem;
+  border: 1px solid;
+}
+
+.detail-section {
+  margin-bottom: 1.5rem;
+}
+
+.detail-section:last-child {
+  margin-bottom: 0;
+}
+
+.detail-section h5 {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-item .label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.detail-item .value {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Pair Reserves */
+.pair-reserves {
+  border: 1px solid;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.pair-reserves:last-child {
+  margin-bottom: 0;
+}
+
+/* Light Theme */
+.light .tokens-header h2 {
+  color: #1e293b;
+}
+
+.light .token-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.light .token-header {
+  background: #ffffff;
+}
+
+.light .token-header:hover {
+  background: #f8fafc;
+}
+
+.light .token-name h3 {
+  color: #1e293b;
+}
+
+.light .token-full-name {
+  color: #64748b;
+}
+
+.light .metric-label {
+  color: #64748b;
+}
+
+.light .metric-value {
+  color: #1e293b;
+}
+
+.light .no-chart {
+  color: #64748b;
+  background: #f8fafc;
+}
+
+.light .expand-button {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #64748b;
+}
+
+.light .token-expanded {
+  background: #f8fafc;
+  border-top-color: #e2e8f0;
+}
+
+.light .expanded-chart h4 {
+  color: #1e293b;
+}
+
+.light .no-chart-data {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.light .no-chart-data p {
+  color: #64748b;
+}
+
+.light .token-details {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.light .detail-section h5 {
+  color: #1e293b;
+}
+
+.light .detail-item {
+  border-bottom-color: #f1f5f9;
+}
+
+.light .detail-item .label {
+  color: #64748b;
+}
+
+.light .detail-item .value {
+  color: #1e293b;
+}
+
+.light .pair-reserves {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+/* Dark Theme */
+.dark .tokens-header h2 {
+  color: #f1f5f9;
+}
+
+.dark .token-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.dark .token-header {
+  background: #1e293b;
+}
+
+.dark .token-header:hover {
+  background: #334155;
+}
+
+.dark .token-name h3 {
+  color: #f1f5f9;
+}
+
+.dark .token-full-name {
+  color: #94a3b8;
+}
+
+.dark .metric-label {
+  color: #94a3b8;
+}
+
+.dark .metric-value {
+  color: #f1f5f9;
+}
+
+.dark .no-chart {
+  color: #94a3b8;
+  background: #334155;
+}
+
+.dark .expand-button {
+  background: #334155;
+  border-color: #475569;
+  color: #94a3b8;
+}
+
+.dark .token-expanded {
+  background: #334155;
+  border-top-color: #475569;
+}
+
+.dark .expanded-chart h4 {
+  color: #f1f5f9;
+}
+
+.dark .no-chart-data {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+.dark .no-chart-data p {
+  color: #94a3b8;
+}
+
+.dark .token-details {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+.dark .detail-section h5 {
+  color: #f1f5f9;
+}
+
+.dark .detail-item {
+  border-bottom-color: #334155;
+}
+
+.dark .detail-item .label {
+  color: #94a3b8;
+}
+
+.dark .detail-item .value {
+  color: #f1f5f9;
+}
+
+.dark .pair-reserves {
+  background: #334155;
+  border-color: #475569;
+}
+
+/* Responsive Design for Tokens */
+@media (max-width: 768px) {
+  .token-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .token-metrics {
+    justify-content: space-around;
+    gap: 1rem;
+  }
+
+  .mini-chart {
+    width: 100%;
+    order: -1;
+  }
+
+  .token-actions {
+    flex-direction: column;
+  }
+
+  .action-button {
+    min-width: auto;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .token-header {
+    padding: 1rem;
+  }
+
+  .token-expanded {
+    padding: 1rem;
+  }
+}

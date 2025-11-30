@@ -1,0 +1,240 @@
+.light {
+  --ico-bg: #ffffff;
+  --ico-bg-hover: #f9fafb;
+  --ico-border: #e2e8f0;
+  --ico-text-primary: #1e293b;
+  --ico-text-secondary: #475569;
+  --ico-text-muted: #64748b;
+  --ico-card-bg: rgba(255, 255, 255, 0.8);
+  --ico-card-hover: rgba(255, 255, 255, 1);
+}
+
+.dark {
+  --ico-bg: #0f172a;
+  --ico-bg-hover: #1e293b;
+  --ico-border: rgba(255, 255, 255, 0.1);
+  --ico-text-primary: rgba(255, 255, 255, 0.95);
+  --ico-text-secondary: rgba(255, 255, 255, 0.8);
+  --ico-text-muted: rgba(255, 255, 255, 0.7);
+  --ico-card-bg: rgba(255, 255, 255, 0.08);
+  --ico-card-hover: rgba(255, 255, 255, 0.15);
+}
+
+/* ==== ICO Section ==== */
+.ico-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.ico-container h2 {
+  color: var(--ico-text-primary);
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.contributions-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.contribution-item {
+  background: var(--ico-card-bg);
+  border: 1px solid var(--ico-border);
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.contribution-item:hover {
+  transform: translateY(-4px);
+  background: var(--ico-card-hover);
+  border-color: var(--ico-border);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.contribution-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ico-border);
+}
+
+.contribution-header h3 {
+  color: var(--ico-text-primary);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status--active {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.status--completed {
+  background: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.status--failed {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.contribution-details p {
+  color: var(--ico-text-secondary);
+  font-size: 14px;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.contribution-details strong {
+  color: var(--ico-text-primary);
+  font-weight: 600;
+}
+
+.ico-container p {
+  color: var(--ico-text-muted);
+  text-align: center;
+  font-size: 16px;
+  margin: 40px 0;
+}
+
+/* Summary */
+.ico-summary {
+  padding: 16px;
+}
+
+.summary-section {
+  margin-bottom: 16px;
+}
+
+.summary-section h4 {
+  color: var(--ico-text-primary);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.summary-cards {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mini-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ico-bg-hover);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--ico-text-primary);
+  max-width: 120px;
+}
+
+.mini-card span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-image {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.placeholder-image {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ico-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--ico-text-secondary);
+  flex-shrink: 0;
+}
+
+.more-indicator {
+  color: var(--ico-text-muted);
+  font-size: 12px;
+  align-self: center;
+}
+
+.click-hint {
+  color: var(--ico-text-muted);
+  font-size: 12px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .ico-container {
+    padding: 16px;
+  }
+
+  .ico-container h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .contributions-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .contribution-item {
+    padding: 16px;
+  }
+
+  .contribution-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .contribution-header h3 {
+    font-size: 16px;
+  }
+
+  .status {
+    align-self: flex-end;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

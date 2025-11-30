@@ -1,0 +1,380 @@
+/* ==== NFT CARD BASE ==== */
+.nft-card {
+  background: var(--card-background);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nft-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.nft-card.staking {
+  border-color: var(--success-color);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.1);
+}
+.nft-card.light {
+  background: var(--background-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.nft-card.dark {
+  background: var(--background-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+/* ==== Compact View ==== */
+.nft-card.compact {
+  display: flex;
+  flex-direction: column;
+  height: 280px;
+}
+
+.nft-image-container {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background: var(--accent-background);
+}
+
+.nft-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.nft-card:hover .nft-image {
+  transform: scale(1.05);
+}
+
+.nft-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    var(--accent-background) 0%,
+    var(--border-color) 100%
+  );
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.nft-image-placeholder.loading {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ==== Badges ==== */
+.staking-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--success-color);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  backdrop-filter: blur(4px);
+}
+
+.staking-indicator {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 1.2rem;
+  background: var(--background-secondary);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==== Info ==== */
+.nft-info-compact {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.nft-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rewards-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pending-rewards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pending-rewards .label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.reward-amounts {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.token0,
+.token1 {
+  background: var(--accent-background);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ==== Expanded View ==== */
+.nft-card.expanded {
+  display: flex;
+  flex-direction: column;
+}
+
+.nft-header {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.nft-card.expanded .nft-image-container {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.nft-basic-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nft-card.expanded .nft-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  white-space: normal;
+}
+
+.nft-artist {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.nft-ids {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.contract-name {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.token-id {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ==== Expand Toggle ==== */
+.expand-toggle {
+  background: var(--accent-background);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.expand-toggle:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* ==== Expanded Content ==== */
+.nft-expanded-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.nft-description h4,
+.nft-attributes h4,
+.staking-section h4,
+.project-info h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.nft-description p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ==== Attributes ==== */
+.attributes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+
+.attribute-item {
+  background: var(--accent-background);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.trait-type {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.trait-value {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ==== Listing State ==== */
+.nft-card.listed {
+  border-color: var(--warning-color);
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.1);
+}
+
+.nft-card.listed:hover {
+  border-color: var(--warning-color);
+  box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
+}
+
+.listing-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--warning-color);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  backdrop-filter: blur(4px);
+  z-index: 2;
+}
+
+.listing-price-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--warning-color);
+}
+
+/* ==== Animations ==== */
+.nft-card.expanded .nft-expanded-content {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==== THEME: LIGHT ==== */
+.light {
+  --card-background: #ffffff;
+  --background-secondary: #f8fafc;
+  --accent-background: #f8fafc;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --error-color: #dc2626;
+}
+
+/* ==== THEME: DARK ==== */
+.dark {
+  --card-background: #1e293b;
+  --background-secondary: #334155;
+  --accent-background: #334155;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --primary-color: #60a5fa;
+  --primary-hover: #3b82f6;
+  --success-color: #34d399;
+  --warning-color: #fbbf24;
+  --error-color: #ef4444;
+}

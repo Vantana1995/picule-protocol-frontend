@@ -1,0 +1,46 @@
+.whitepaper-button {
+  background: white;
+  color: #007bff;
+  border: 2px solid #007bff;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  min-width: 180px;
+  box-sizing: border-box;
+}
+
+.whitepaper-button:hover:not(.disabled) {
+  background: #007bff;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 123, 255, 0.3);
+}
+
+.whitepaper-button:active:not(.disabled) {
+  transform: translateY(0);
+}
+
+.whitepaper-button.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  border-color: #6c757d;
+  color: #6c757d;
+}
+
+.whitepaper-button.disabled:hover {
+  background: white;
+  color: #6c757d;
+  transform: none;
+  box-shadow: none;
+}
+
+.whitepaper-button:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}

@@ -1,0 +1,33 @@
+.invest-button {
+  background: linear-gradient(135deg, #007bff, #28a745);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-width: 140px;
+  text-align: center;
+}
+
+.invest-button:hover:not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+}
+
+.invest-button:active:not(.disabled) {
+  transform: translateY(0);
+}
+
+.invest-button.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: linear-gradient(135deg, #6c757d, #adb5bd);
+}
+
+.invest-button:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}

@@ -1,0 +1,149 @@
+.light .token-details-card {
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+}
+
+.light .token-details-card h4 {
+  color: #2c3e50;
+}
+
+.light .token-detail-item {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-left: 4px solid #007bff;
+}
+
+.light .token-detail-label {
+  color: #495057;
+}
+
+.light .token-detail-value {
+  color: #2c3e50;
+}
+
+.light .token-symbol-link {
+  color: #007bff;
+}
+
+.light .token-symbol-link:hover {
+  color: #0056b3;
+}
+
+.dark .token-details-card {
+  background: #2d2d2d;
+  border: 1px solid #404040;
+}
+
+.dark .token-details-card h4 {
+  color: #ffffff;
+}
+
+.dark .token-detail-item {
+  background: #3d3d3d;
+  border: 1px solid #555555;
+  border-left: 4px solid #0d6efd;
+}
+
+.dark .token-detail-label {
+  color: #b0b0b0;
+}
+
+.dark .token-detail-value {
+  color: #ffffff;
+}
+
+.dark .token-symbol-link {
+  color: #0d6efd;
+}
+
+.dark .token-symbol-link:hover {
+  color: #6ea8fe;
+}
+
+.token-details-card {
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+  transition: all 0.3s ease;
+}
+
+.token-details-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.token-details-card h4 {
+  margin: 0 0 20px 0;
+  font-size: 18px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.token-details-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.token-detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.token-detail-item:hover {
+  transform: translateX(2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.token-detail-label {
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.token-detail-value {
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.token-symbol-link {
+  text-decoration: none;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+.token-symbol-link:hover {
+  text-decoration: underline;
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .token-details-card {
+    padding: 20px;
+    margin-top: 15px;
+  }
+
+  .token-detail-item {
+    padding: 10px 12px;
+  }
+
+  .token-details-card h4 {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .token-detail-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .token-detail-value {
+    align-self: flex-end;
+  }
+}
